@@ -1,0 +1,239 @@
+{
+  "experiment": "recursive_emergence_order",
+  "config_hash": "00e4e42da6036eade5535bbdd3e392216271094d055b2e6b6b71ade8ea0fb22c",
+  "design": {
+    "curriculum": [
+      "stabilize",
+      "reach",
+      "avoid",
+      "recover",
+      "track",
+      "conserve"
+    ],
+    "forward_order": [
+      "stabilize",
+      "reach",
+      "avoid",
+      "recover",
+      "track",
+      "conserve"
+    ],
+    "reversed_order": [
+      "conserve",
+      "track",
+      "recover",
+      "avoid",
+      "reach",
+      "stabilize"
+    ],
+    "final_battery": "identical for both orders (clean measure)",
+    "episodes_per_task": 80,
+    "seeds": [
+      1111,
+      2222,
+      3333
+    ],
+    "falsifier": "forward \u2248 reversed on the battery \u2192 capability is additive, not recursive"
+  },
+  "battery": {
+    "stabilize": {
+      "forward_objective": 11.5282,
+      "reversed_objective": 9.1932,
+      "compounding_delta": -2.335,
+      "forward_success": 0.183,
+      "reversed_success": 0.183,
+      "forward_wiped": 7.4599,
+      "reversed_wiped": 7.4115
+    },
+    "reach": {
+      "forward_objective": 10.5578,
+      "reversed_objective": 8.8329,
+      "compounding_delta": -1.7249,
+      "forward_success": 0.017,
+      "reversed_success": 0.183,
+      "forward_wiped": 7.4427,
+      "reversed_wiped": 7.3392
+    },
+    "avoid": {
+      "forward_objective": 10.3537,
+      "reversed_objective": 7.8996,
+      "compounding_delta": -2.4542,
+      "forward_success": 0.133,
+      "reversed_success": 0.2,
+      "forward_wiped": 7.3741,
+      "reversed_wiped": 6.9955
+    },
+    "recover": {
+      "forward_objective": 10.3303,
+      "reversed_objective": 8.2018,
+      "compounding_delta": -2.1285,
+      "forward_success": 0.0,
+      "reversed_success": 0.067,
+      "forward_wiped": 9.0375,
+      "reversed_wiped": 9.0889
+    },
+    "track": {
+      "forward_objective": 10.9974,
+      "reversed_objective": 6.7353,
+      "compounding_delta": -4.2621,
+      "forward_success": 0.083,
+      "reversed_success": 0.083,
+      "forward_wiped": 7.4664,
+      "reversed_wiped": 6.991
+    },
+    "conserve": {
+      "forward_objective": 10.7155,
+      "reversed_objective": 4.1485,
+      "compounding_delta": -6.567,
+      "forward_success": 0.15,
+      "reversed_success": 0.15,
+      "forward_wiped": 7.2531,
+      "reversed_wiped": 6.8465
+    }
+  },
+  "battery_total": {
+    "forward": 64.4829,
+    "reversed": 45.0113,
+    "delta": -19.4716,
+    "forward_wins": 0,
+    "reversed_wins": 6
+  },
+  "memory_attribution": {
+    "gap_with_memory": -19.4716,
+    "gap_with_memory_wiped": -1.3611,
+    "forward_wiped_total": 46.0337,
+    "reversed_wiped_total": 44.6726,
+    "interpretation": "gap persists with memory \u2192 memory-mediated compounding; gap collapses when wiped \u2192 additive learning, path effect was memory residue"
+  },
+  "curriculum_arrivals": {
+    "stabilize": {
+      "forward_arrival": 33.4687,
+      "reversed_arrival": 30.1298,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    },
+    "reach": {
+      "forward_arrival": 28.228,
+      "reversed_arrival": 29.6595,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    },
+    "avoid": {
+      "forward_arrival": 30.9711,
+      "reversed_arrival": 32.0483,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    },
+    "recover": {
+      "forward_arrival": 32.8296,
+      "reversed_arrival": 30.1035,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    },
+    "track": {
+      "forward_arrival": 29.7609,
+      "reversed_arrival": 28.704,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    },
+    "conserve": {
+      "forward_arrival": 30.436,
+      "reversed_arrival": 33.4675,
+      "forward_flywheel": {
+        "flywheel": "insufficient_data",
+        "turns": 3
+      }
+    }
+  },
+  "aggregate": {
+    "egep_ledger": {
+      "claims": 18,
+      "promoted": 0,
+      "levels": {
+        "observed": 0,
+        "inferred": 18,
+        "speculative": 0,
+        "none": 0
+      }
+    },
+    "genesis_events": [
+      {
+        "tick": 25,
+        "kind": "policy_sigma_adapt",
+        "rationale": "outcome variance 0.03 low \u2192 explore"
+      },
+      {
+        "tick": 25,
+        "kind": "recall_topk_adapt",
+        "rationale": "influence 0.96 adequate"
+      },
+      {
+        "tick": 50,
+        "kind": "policy_sigma_adapt",
+        "rationale": "outcome variance 1.47 high \u2192 exploit"
+      },
+      {
+        "tick": 50,
+        "kind": "recall_topk_adapt",
+        "rationale": "influence 0.98 adequate"
+      },
+      {
+        "tick": 75,
+        "kind": "policy_sigma_adapt",
+        "rationale": "outcome variance 0.07 low \u2192 explore"
+      },
+      {
+        "tick": 75,
+        "kind": "recall_topk_adapt",
+        "rationale": "influence 0.99 adequate"
+      },
+      {
+        "tick": 105,
+        "kind": "policy_sigma_adapt",
+        "rationale": "outcome variance 1.13 high \u2192 exploit"
+      },
+      {
+        "tick": 105,
+        "kind": "recall_topk_adapt",
+        "rationale": "influence 0.98 adequate"
+      }
+    ],
+    "genesis_total": 108,
+    "pressure_experiments": [
+      {
+        "gap": "uncertainty\u2192exploration",
+        "evidence": "uncertainty computed, never used",
+        "experiment": "sigma \u221d ensemble disagreement",
+        "falsifier": "uncertainty-driven exploration matches flat exploration"
+      },
+      {
+        "gap": "uncertainty\u2192exploration",
+        "evidence": "uncertainty computed, never used",
+        "experiment": "sigma \u221d ensemble disagreement",
+        "falsifier": "uncertainty-driven exploration matches flat exploration"
+      },
+      {
+        "gap": "uncertainty\u2192exploration",
+        "evidence": "uncertainty computed, never used",
+        "experiment": "sigma \u221d ensemble disagreement",
+        "falsifier": "uncertainty-driven exploration matches flat exploration"
+      },
+      {
+        "gap": "uncertainty\u2192exploration",
+        "evidence": "uncertainty computed, never used",
+        "experiment": "sigma \u221d ensemble disagreement",
+        "falsifier": "uncertainty-driven exploration matches flat exploration"
+      }
+    ]
+  }
+}

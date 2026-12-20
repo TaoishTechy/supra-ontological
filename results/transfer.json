@@ -1,0 +1,595 @@
+{
+  "experiment": "cross_task_transfer",
+  "config_hash": "00e4e42da6036eade5535bbdd3e392216271094d055b2e6b6b71ade8ea0fb22c",
+  "design": {
+    "training_tasks": [
+      "stabilize",
+      "reach",
+      "avoid",
+      "recover"
+    ],
+    "heldout": "track (never trained)",
+    "disturbed_heldout": "conserve (altered objective)",
+    "arms": [
+      "baseline",
+      "memory_only",
+      "critique_only",
+      "memory_critique",
+      "full"
+    ],
+    "episodes_per_task": 60,
+    "eval_episodes": 60,
+    "seeds": [
+      1111,
+      2222,
+      3333
+    ]
+  },
+  "summary": {
+    "baseline": {
+      "heldout_track_objective": 23.3119,
+      "disturbed_conserve_objective": 40.7333,
+      "in_dist_reach_objective": 13.8557,
+      "heldout_success_rate": 0.0,
+      "sem": {
+        "track": 8.4361,
+        "conserve": 15.8964
+      }
+    },
+    "memory_only": {
+      "heldout_track_objective": 6.0449,
+      "disturbed_conserve_objective": 13.2442,
+      "in_dist_reach_objective": 5.0128,
+      "heldout_success_rate": 0.083,
+      "sem": {
+        "track": 2.5571,
+        "conserve": 6.1433
+      }
+    },
+    "critique_only": {
+      "heldout_track_objective": 6.1663,
+      "disturbed_conserve_objective": 14.992,
+      "in_dist_reach_objective": 3.2867,
+      "heldout_success_rate": 0.0,
+      "sem": {
+        "track": 2.8188,
+        "conserve": 7.2282
+      }
+    },
+    "memory_critique": {
+      "heldout_track_objective": 5.3854,
+      "disturbed_conserve_objective": 13.3766,
+      "in_dist_reach_objective": 4.2226,
+      "heldout_success_rate": 0.0,
+      "sem": {
+        "track": 2.1924,
+        "conserve": 5.8296
+      }
+    },
+    "full": {
+      "heldout_track_objective": 1.6427,
+      "disturbed_conserve_objective": 5.3285,
+      "in_dist_reach_objective": 3.0073,
+      "heldout_success_rate": 0.333,
+      "sem": {
+        "track": 0.5762,
+        "conserve": 3.8172
+      }
+    }
+  },
+  "interaction_contrast": {
+    "full_minus_best_single": -4.4022,
+    "interpretation": "negative = full arm beats the best single mechanism on the held-out task (the interaction is real)",
+    "full": 1.6427,
+    "memory_only": 6.0449,
+    "critique_only": 6.1663,
+    "baseline": 23.3119,
+    "memory_critique": 5.3854
+  },
+  "per_seed": [
+    {
+      "seed": 1111,
+      "arms": {
+        "baseline": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 11.9948,
+            "first_objective": 11.5195,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 72.2431,
+            "first_objective": 41.6605,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 15.2845,
+            "first_objective": 20.0108,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 1.6682,
+            "first_objective": 10.6091,
+            "success_rate": 0.25
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 25.5124,
+            "first_objective": 38.0258,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 7.8098,
+            "first_objective": 18.5305,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 414,
+            "exploited_into_actions": 414,
+            "counterexamples": 42,
+            "influence_ratio": 0.9857142857142858
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "critique_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 1.8565,
+            "first_objective": 10.7532,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 29.4373,
+            "first_objective": 38.4614,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 4.087,
+            "first_objective": 17.5705,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_critique": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 2.9993,
+            "first_objective": 10.5728,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 25.0342,
+            "first_objective": 38.0391,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 6.7636,
+            "first_objective": 18.1563,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 413,
+            "exploited_into_actions": 413,
+            "counterexamples": 15,
+            "influence_ratio": 0.9833333333333333
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "full": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 0.6749,
+            "first_objective": 7.8354,
+            "success_rate": 0.75
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 1.9722,
+            "first_objective": 31.7035,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 0.7547,
+            "first_objective": 14.6368,
+            "success_rate": 1.0
+          },
+          "calibration": {
+            "pearson_r": 0.902,
+            "brier": 0.114
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 414,
+            "exploited_into_actions": 414,
+            "counterexamples": 23,
+            "influence_ratio": 0.9857142857142858
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2222,
+      "arms": {
+        "baseline": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 18.1332,
+            "first_objective": 20.6155,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 28.6442,
+            "first_objective": 32.0958,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 7.2489,
+            "first_objective": 6.7185,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 5.9423,
+            "first_objective": 18.2819,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 7.6943,
+            "first_objective": 28.5616,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 1.7013,
+            "first_objective": 6.0598,
+            "success_rate": 0.05
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.024
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 414,
+            "exploited_into_actions": 414,
+            "counterexamples": 43,
+            "influence_ratio": 0.9857142857142858
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "critique_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 5.1737,
+            "first_objective": 18.2885,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 8.2595,
+            "first_objective": 28.881,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 0.3123,
+            "first_objective": 5.1581,
+            "success_rate": 1.0
+          },
+          "calibration": {
+            "pearson_r": 0.9,
+            "brier": 0.119
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_critique": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 3.3927,
+            "first_objective": 17.7598,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 7.7103,
+            "first_objective": 28.5203,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 0.2056,
+            "first_objective": 5.2169,
+            "success_rate": 1.0
+          },
+          "calibration": {
+            "pearson_r": 0.896,
+            "brier": 0.122
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 370,
+            "exploited_into_actions": 370,
+            "counterexamples": 59,
+            "influence_ratio": 0.8809523809523809
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "full": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 1.5848,
+            "first_objective": 18.3241,
+            "success_rate": 0.25
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 1.0684,
+            "first_objective": 24.3686,
+            "success_rate": 0.85
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 0.3891,
+            "first_objective": 3.9711,
+            "success_rate": 1.0
+          },
+          "calibration": {
+            "pearson_r": 0.865,
+            "brier": 0.093
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 302,
+            "exploited_into_actions": 302,
+            "counterexamples": 173,
+            "influence_ratio": 0.719047619047619
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 3333,
+      "arms": {
+        "baseline": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 39.8076,
+            "first_objective": 42.7246,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 21.3125,
+            "first_objective": 28.2633,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 19.0336,
+            "first_objective": 18.4794,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 10.5243,
+            "first_objective": 39.2871,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 6.526,
+            "first_objective": 25.7941,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 5.5274,
+            "first_objective": 16.7079,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 414,
+            "exploited_into_actions": 414,
+            "counterexamples": 74,
+            "influence_ratio": 0.9857142857142858
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "critique_only": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 11.4686,
+            "first_objective": 39.3622,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 7.2792,
+            "first_objective": 25.8833,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 5.4608,
+            "first_objective": 16.5545,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": null,
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "memory_critique": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 9.7643,
+            "first_objective": 38.8332,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 7.3853,
+            "first_objective": 25.8445,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 5.6985,
+            "first_objective": 16.6762,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 290,
+            "exploited_into_actions": 290,
+            "counterexamples": 65,
+            "influence_ratio": 0.6904761904761905
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        },
+        "full": {
+          "heldout_track": {
+            "task": "track",
+            "final_objective": 2.6685,
+            "first_objective": 34.0044,
+            "success_rate": 0.0
+          },
+          "disturbed_conserve": {
+            "task": "conserve",
+            "final_objective": 12.945,
+            "first_objective": 20.124,
+            "success_rate": 0.0
+          },
+          "in_dist_reach": {
+            "task": "reach",
+            "final_objective": 7.8782,
+            "first_objective": 16.3472,
+            "success_rate": 0.0
+          },
+          "calibration": {
+            "pearson_r": 0.0,
+            "brier": 0.007
+          },
+          "influence": {
+            "total": 420,
+            "recalled_into_decisions": 342,
+            "exploited_into_actions": 342,
+            "counterexamples": 187,
+            "influence_ratio": 0.8142857142857143
+          },
+          "flywheel": {
+            "flywheel": "insufficient_data",
+            "turns": 0
+          }
+        }
+      }
+    }
+  ]
+}
