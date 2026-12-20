@@ -1,5 +1,7 @@
 # supra-ontological
 
+<img width="2048" height="1152" alt="image" src="https://github.com/user-attachments/assets/5fec631a-fafc-4889-8ecd-f6304a1d026c" />
+
 **Recursive emergence research platform.** Built on the audit findings of
 Stage 4.5 v0.4 — the gap between simulated improvement and real learning.
 
